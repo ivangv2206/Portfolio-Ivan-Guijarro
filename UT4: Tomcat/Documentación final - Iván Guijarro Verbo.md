@@ -530,7 +530,7 @@ El Java Security Manager restringía permisos de código Java mediante `conf/cat
 
 # Anexo: Identificación de archivos de configuración de Tomcat
 
-*Contenido incorporado del PDF «Identificación de archivos de configuración Tomcat» (6 páginas).*
+*Contenido incorporado del PDF [Identificación de archivos de configuración Tomcat](https://github.com/ivangv2206/Portfolio-Ivan-Guijarro/blob/main/UT4%3A%20Tomcat/Identificacion%20de%20archivos%20de%20configuracion%20Tomcat%20-%20Ivan%20Guijarro%20Verbo.pdf)*
 
 ## 1. Localización
 
@@ -604,4 +604,3 @@ El mapa visual de la página 6 representa estas relaciones:
 - `web.xml` proporciona la configuración base de servlets, MIME y sesiones; se combina con la configuración de cada aplicación desplegada.
 - Las aplicaciones desplegadas se muestran como webapps, por ejemplo `mi-app`, con su propio `WEB-INF/web.xml`.
 
-*Referencia visual:* el diagrama de dependencias está en la página 6 del PDF original.
