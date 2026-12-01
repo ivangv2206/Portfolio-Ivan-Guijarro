@@ -1,9 +1,5 @@
 # UT4 — Apache Tomcat
-## Documento conjunto de apuntes y prácticas
-
-> Compilación de los archivos Markdown de la carpeta `UT4: Tomcat` del repositorio Portfolio-Ivan-Guijarro. Se excluyen `diario_ut4.md` y `ejercicios_ut4.md`.
->
-> Fuente: [Repositorio original — UT4: Tomcat](https://github.com/ivangv2206/Portfolio-Ivan-Guijarro/tree/main/UT4%3A%20Tomcat)
+## Documento conjunto
 
 ## Índice
 1. [Introducción y arquitectura de Tomcat](#1-introducción-y-arquitectura-de-tomcat)
