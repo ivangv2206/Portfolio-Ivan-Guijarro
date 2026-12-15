@@ -9,5 +9,32 @@
 ## Fase 2: Instalación en Ubuntu y despliegue del WAR (Miuu)
 ## Fase 3: Equivalencias de configuración y prueba de recursos (Miuu)
 ## Fase 4: Criterios de decisión
-La elección entre **Apache Tomcat**, **Eclipse Jetty** y un servidor
+La elección entre **Apache Tomcat**, **Eclipse Jetty** y un servidor **Jakarta EE completo** (WildFly o GlassFish) no depende de cuál sea "mejor" en términos absolutos, sino del equilibro entre los requisitos de la aplicación, los recursos disponibles y la capacidad operativa del equipo.
 
+### 1. Cuándo mantener Apache Tomcat
+Apache Tomcat sigue siendo la opción por defecto más equilibrada cuando se cumplen las siguientes condiciones:
+* **Aplicaciones web estándar basadas en Servlets/JSP:** Proyectos que únicamente necesitan un contenedor web robusto sin requerir APIs empresariales complejas del estándar Jakarta EE (como EJB o mensajería JMS)
+* **Despliegues tradicionales en servidores o VMs:** Entornos donde los tiempos de arranque de unos pocos segundos y un consumo moderado de memoria no suponen un cuello de botella.
+* **Madurez operativa y estandarización del equipo:** Cuando el equipo de sistemas y desarrollo ya domina su estructura de configuración (`server.xml`, `content.xml`), su gestión de logs y us ecosistema de monitorización, minimizando riesgos en producción.
+
+### 2. Cuándo optar por Eclipse Jetty
+Conviene sustituir Tomcat por Eclipse Jetty (o adoptarlo desde el inicio) en escenarios donde la eficiencia y la modularidad son prioritarias:
+
+* **Microservicios, contenedores (Docker/Kubernetes) y entornos Cloud:** Cuando la aplicación debe arrancar en milisegundos para escalar horizontalmente de forma dinámica y se busca reducir al mínimo la memoria residente (RSS) por instancia
+* **Arquitecturas embebidas:** Proyectos en los que el servidor HTTP se empaqueta dentro del propio ejecutable de la aplicación en lugar de desplegar archivos `.war` en un servidor preinstalado en el sistema operativo.
+* **Control granular y convivencia de versiones:** Entornos donde interesa activar estrictamente los protocolos necesarios (HTTP/2, WebSocket, SSL) sin arrastrar componentes superfluos, o donde se necesita ejecutar aplicaciones de distintas generaciones (`ee8`, `ee10`, `ee11`) sobre una misma base aislada (`JETTY_HOME` / `JETTY_BASE`).
+
+### 3. Cuándo escalar a un servidor Jakarta EE completo (WildFly / GlassFish)
+El salto a un servidor de aplicaciones completo solo se justifica cuando la complejidad funcional de la plataforma compensa su mayor consumo de recursos y curva de administración:
+
+* **Dependencia nativa de servicios empresariales:** Aplicaciones que requieren **transacciones distribuidas (JTA)** entre múltiples fuentes de datos, **colas de mensajería asíncrona (JMS)**, **Enterprise JavaBeans (EJB)** o procesamiento por lotes integrado sin tener que empaquetar librerías de terceros dentro de cada `.war`
+* **Gestión centralizada de múltiples aplicaciones:** Organizaciones que operan decenas de servicios empresariales interconectados y necesitan administración centralizada (consolas web, CLI automatizable, gestión unificada de pools de conexiones y seguridad corporativa).
+* **Alta disponibilidad y clustering avanzado:** Entornos críticos que demandan replicación de sesiones en memoria y balanceo de carga nativo proporcionado directamente por el servidor de aplicaciones.
+
+### Resumen rápido de decisión
+| Escenario / Prioridad principal | Tecnología recomendada | Justificación breve
+|
+| :--- | :--- | :--- |
+| App web clásica (Servlet/JSP) y estabilidad operativa | **Apache Tomcat** | Equilibrio óptimo entre sencillez, rendimiento y madurez. |
+| Contenedores, microservicios, baja RAM o arranque rápido | **Eclipse Jetty** | Arquitectura modular, mínima huella de memoria y desacoplamiento `HOME`/`BASE`.|
+| Transacciones distribuidas (JTA), mensajería (JMS) o gestión en clúster | **WildFly / GlassFish** | Incluye todo el stack empresarial Jakarta EE listo para usar. |
