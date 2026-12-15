@@ -32,8 +32,7 @@ El salto a un servidor de aplicaciones completo solo se justifica cuando la comp
 * **Alta disponibilidad y clustering avanzado:** Entornos críticos que demandan replicación de sesiones en memoria y balanceo de carga nativo proporcionado directamente por el servidor de aplicaciones.
 
 ### Resumen rápido de decisión
-| Escenario / Prioridad principal | Tecnología recomendada | Justificación breve
-|
+| Escenario / Prioridad principal | Tecnología recomendada | Justificación breve |
 | :--- | :--- | :--- |
 | App web clásica (Servlet/JSP) y estabilidad operativa | **Apache Tomcat** | Equilibrio óptimo entre sencillez, rendimiento y madurez. |
 | Contenedores, microservicios, baja RAM o arranque rápido | **Eclipse Jetty** | Arquitectura modular, mínima huella de memoria y desacoplamiento `HOME`/`BASE`.|
