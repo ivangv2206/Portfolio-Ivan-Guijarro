@@ -15,7 +15,7 @@
 | **Ventaja principal** | **Equilibrio y madurez:** Estabilidad probada en producción durante décadas, curva de aprendizaje baja, enorme comunidad y rendimiento sólido para aplicaciones web tradicionales. | **Ligereza y modularidad:** Huella de memoria muy reducida, arranque ultrarrápido, carga estricta solo de los módulos necesarios y diseño pensado para embeberse directamente en microservicios o contenedores. | **Baterías incluidas (Stack empresarial):** Proporciona de forma nativa transacciones distribuidas, colas de mensajería, pools de conexiones gestionados y clustering sin tener que empaquetar esas librerías dentro del `.war`. |
 | **Cuándo NO conviene elegirlo** | Cuando la aplicación depende nativamente de especificaciones empresariales pesadas (EJB, JMS, transacciones JTA distribuidas) o cuando buscas microservicios embebidos mínimos. | Cuando el equipo requiere paneles visuales de administración integrados de serie o cuando la aplicación necesita servicios empresariales completos de Jakarta EE sin añadir dependencias externas. | Cuando vas a desplegar aplicaciones web estándar, APIs REST ligeras o trabajas en servidores/contenedores con recursos limitados (RAM/CPU), ya que su consumo base y complejidad operativa penalizan el despliegue. |
 
-## Fase 2: Instalación en Ubuntu y despliegue del WAR (Miruna)
+## Fase 2: Instalación en Ubuntu y despliegue del WAR (Miuu)
 ### 2.1. Requisitos y planificación
 
 Jetty 12 necesita Java 17 o superior (Ubuntu 24.04 incluye Java 21). Se usa el entorno **ee10** (Jakarta EE 10, Servlet 6.0), el mismo nivel que el Tomcat 10.1 instalado, de modo que el mismo WAR funciona en ambos.
@@ -187,7 +187,7 @@ ls /var/lib/jetty/logs
 ```
 
 ![`systemctl status jetty` activo y listado de `/var/lib/jetty/logs`](./imgs/captura7.jpg)
-## Fase 3: Equivalencias de configuración y prueba de recursos (Miruna)
+## Fase 3: Equivalencias de configuración y prueba de recursos (Miuu)
 ### 3.1. Mapeo de conceptos Tomcat → Jetty
 
 | Tomcat | Jetty | Notas |
