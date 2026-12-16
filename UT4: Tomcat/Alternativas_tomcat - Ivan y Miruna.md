@@ -1,3 +1,12 @@
+# Alternativas a Apache Tomcat en Ubuntu
+
+| | |
+| :--- | :--- |
+| **Autores** | Miruna Georgiana Matei (Miuu) Iván Guijarro |
+| **Sistema operativo** | Ubuntu 24.04 LTS |
+| **Servicios analizados** | Apache Tomcat 10.1 (paquete `tomcat10`) y Eclipse Jetty 12 |
+
+
 ## Fase 1: Análisis comparativo
 | Campo | Apache Tomcat | Eclipse Jetty | WildFly / Eclipse GlassFish |
 | :--- | :--- | :--- | :--- |
